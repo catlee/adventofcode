@@ -1,0 +1,5 @@
+[tools]
+cargo-make = "latest"
+"cargo:bacon" = "latest"
+mold = "latest"
+rust = "latest"
