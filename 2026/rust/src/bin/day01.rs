@@ -1,23 +1,8 @@
-use std::collections::{HashMap, hash_map};
-use std::fmt::Debug;
-use std::fs::read_to_string;
-use std::str::FromStr;
-
 use itertools::Itertools;
+use std::collections::{HashMap, hash_map};
 
-fn parse_lines<'a, T: FromStr>(lines: impl Iterator<Item = &'a str>) -> impl Iterator<Item = T>
-where
-    <T as FromStr>::Err: Debug,
-{
-    lines
-        .filter(|l| !l.is_empty())
-        .map(|l| l.parse().expect("valid line"))
-}
-
-fn read_file(filename: &str) -> String {
-    let path = format!("data/{}", filename);
-    read_to_string(path).expect(&format!("file is readable: {}", filename))
-}
+use aoc2026::parse_lines;
+use aoc2026::read_file;
 
 fn day1<I>(filename: &str, select_fn: impl FnOnce(hash_map::IntoIter<i32, i32>) -> I) -> i32
 where
