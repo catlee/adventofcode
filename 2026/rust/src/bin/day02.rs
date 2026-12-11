@@ -90,16 +90,35 @@ fn part2(program: &str) -> usize {
 }
 
 fn main() {
-    assert_eq!(part1("obbvb"), 16);
-    assert_eq!(part1(&read_file("day02-data.txt").trim()), 3415);
+    let input = read_file("day02-data.txt");
+    let input = input.trim();
 
-    assert_eq!(part2("rybryb"), 32);
-    println!();
-    assert_eq!(part2("vrvbvg"), 33);
-    println!();
-    assert_eq!(part2("groovyyoyo"), 55);
-    println!();
-    assert_eq!(part2(&read_file("day02-data.txt").trim()), 5467);
+    let part = std::env::args().nth(1);
+    let part = part.as_deref();
 
-    println!("Ok!");
+    if part.is_none() || part == Some("1") {
+        println!("{}", part1(input));
+    }
+    if part.is_none() || part == Some("2") {
+        println!("{}", part2(input));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_part1() {
+        assert_eq!(part1("obbvb"), 16);
+        assert_eq!(part1(&read_file("day02-data.txt").trim()), 3415);
+    }
+
+    #[test]
+    fn test_part2() {
+        assert_eq!(part2("rybryb"), 32);
+        assert_eq!(part2("vrvbvg"), 33);
+        assert_eq!(part2("groovyyoyo"), 55);
+        assert_eq!(part2(&read_file("day02-data.txt").trim()), 5467);
+    }
 }
