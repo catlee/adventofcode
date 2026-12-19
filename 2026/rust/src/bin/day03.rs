@@ -145,10 +145,7 @@ mod tests {
 #####
 #####"
     )]
-    #[case(
-        361,
-        include_str!("../../data/day03-data.txt")
-    )]
+    #[case(361, &read_file("day03-data.txt"))]
     fn test_part1(#[case] n: usize, #[case] map: &str) {
         assert_eq!(part1(map), n);
     }
@@ -226,10 +223,7 @@ mod tests {
 #######
 #######"
     )]
-    #[case::part2(
-        1880,
-        include_str!("../../data/day03-data.txt")
-    )]
+    #[case::part2(1880, &read_file("day03-data.txt"))]
     fn test_part2(#[case] n: usize, #[case] map: &str) {
         assert_eq!(part2(map), n);
     }
