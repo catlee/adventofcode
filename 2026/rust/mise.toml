@@ -3,3 +3,54 @@ cargo-make = "latest"
 "cargo:bacon" = "latest"
 mold = "latest"
 rust = "latest"
+
+[env]
+_.file = ".env"
+
+[tasks.fetch-input]
+description = "Download puzzle input into data/dayNN-data.txt (needs AOC_SESSION in .env)"
+usage = 'arg "<day>" help="Day number, e.g. 6"'
+run = '''
+: "${AOC_SESSION:?set AOC_SESSION in .env}"
+n=$(printf '%02d' "$usage_day")
+out="data/day$n-data.txt"
+tmp=$(mktemp)
+trap 'rm -f "$tmp"' EXIT
+curl --fail --silent --show-error \
+  --cookie "session=$AOC_SESSION" \
+  --user-agent "github.com/chris adventofcode 2026 (mise fetch-input)" \
+  "https://adventofcode.com/2026/day/$((10#$usage_day))/input" > "$tmp"
+mv "$tmp" "$out"
+echo "wrote $out ($(wc -l < "$out") lines)"
+'''
+
+[tasks.new-day]
+description = "Scaffold src/bin/dayNN.rs and data/dayNN-data.txt"
+usage = 'arg "<day>" help="Day number, e.g. 6"'
+run = '''
+n=$(printf '%02d' "$usage_day")
+out="src/bin/day$n.rs"
+[ -e "$out" ] && { echo "$out already exists" >&2; exit 1; }
+sed "s/NN/$n/g" template/day.rs > "$out"
+if mise run fetch-input "$usage_day"; then :; else
+  echo "fetch failed; created empty data file instead" >&2
+  touch "data/day$n-data.txt"
+fi
+echo "created $out"
+'''
+
+[tasks.watch]
+description = "Rerun a day's solution on save"
+usage = 'arg "<day>" help="Day number, e.g. 6"'
+run = '''
+n=$(printf '%02d' "$usage_day")
+bacon run -- --bin "day$n"
+'''
+
+[tasks.watch-test]
+description = "Rerun a day's tests on save"
+usage = 'arg "<day>" help="Day number, e.g. 6"'
+run = '''
+n=$(printf '%02d' "$usage_day")
+bacon test -- --bin "day$n"
+'''
