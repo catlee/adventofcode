@@ -1,9 +1,9 @@
 # Collaboration rules
 
-- Do not write or edit code. The user does the implementation.
+- Do not write or edit solution code. The user does the implementation.
 - Answer questions and review the user's approach when asked.
 - Point out more idiomatic Rust approaches when relevant.
-- `AGENTS.md` is the only file the assistant may edit.
+- Only edit `AGENTS.md`, except when the user explicitly asks for test cases. Then you may also write or edit those tests.
 
 # Advent of Code workflow
 

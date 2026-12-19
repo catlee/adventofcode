@@ -9,3 +9,6 @@ crossterm = "0.29.0"
 itertools = "0.15.0"
 owo-colors = "4.4.2"
 ratatui = "0.30.2"
+
+[dev-dependencies]
+rstest = "0.29.1"
