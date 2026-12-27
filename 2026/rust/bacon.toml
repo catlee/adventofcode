@@ -1,0 +1,13 @@
+[jobs.run]
+command = ["cargo", "run"]
+need_stdout = true
+allow_warnings = true
+show_command_error_code = true
+scroll_anchor = "auto"
+on_change_strategy = "kill_then_restart"
+background = false
+
+[jobs.test]
+command = ["cargo", "test"]
+need_stdout = true
+on_change_strategy = "kill_then_restart"

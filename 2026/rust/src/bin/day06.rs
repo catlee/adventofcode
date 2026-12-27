@@ -1,6 +1,6 @@
-use std::collections::{HashMap, HashSet, VecDeque, hash_map::Entry};
+use std::collections::{HashMap, HashSet};
 
-use aoc2026::read_file;
+use aoc2026::{bfs, read_file};
 
 type Pos = (isize, isize);
 type Light = usize;
@@ -33,18 +33,9 @@ fn parse_lines(input: &str) -> Neighbours {
 }
 
 fn distance_map(neighbours: &Neighbours, start: Light) -> HashMap<Light, usize> {
-    let mut queue = VecDeque::from([(start, 0)]);
-    let mut map = HashMap::from([(start, 0)]);
-
-    while let Some((light, d)) = queue.pop_front() {
-        for &n in &neighbours[&light] {
-            if let Entry::Vacant(e) = map.entry(n) {
-                e.insert(d + 1);
-                queue.push_back((n, d + 1));
-            }
-        }
-    }
-    map
+    bfs(start, 0, |n, d| {
+        neighbours[&n].iter().map(move |&ni| (ni, d + 1))
+    })
 }
 
 fn find_corners(neighbours: &Neighbours) -> Vec<Light> {

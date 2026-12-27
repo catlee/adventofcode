@@ -39,7 +39,7 @@ fi
 echo "created $out"
 '''
 
-[tasks.watch]
+[tasks.watch-run]
 description = "Rerun a day's solution on save"
 usage = 'arg "<day>" help="Day number, e.g. 6"'
 run = '''

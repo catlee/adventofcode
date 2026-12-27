@@ -3,7 +3,7 @@
 - Do not write or edit solution code. The user does the implementation.
 - Answer questions and review the user's approach when asked.
 - Point out more idiomatic Rust approaches when relevant.
-- Only edit `AGENTS.md`, except when the user explicitly asks for test cases. Then you may also write or edit those tests.
+- You may edit project files, including tooling, configuration, and tests. In files that also contain puzzle solutions, leave the implementation untouched.
 
 # Advent of Code workflow
 
